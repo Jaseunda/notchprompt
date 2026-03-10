@@ -46,6 +46,19 @@ struct ScrollingTextView: View {
     private var hasContent: Bool {
         !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
+
+    private var renderedScript: AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(
+            interpretedSyntax: .inlineOnlyPreservingWhitespace,
+            failurePolicy: .returnPartiallyParsedIfPossible
+        )
+
+        if let parsed = try? AttributedString(markdown: text, options: options) {
+            return parsed
+        }
+
+        return AttributedString(text)
+    }
     
     private var isActivelyAnimating: Bool {
         (isRunning && !isHovering && hasContent) || currentSpeedMultiplier > 0.002
@@ -219,9 +232,10 @@ struct ScrollingTextView: View {
     }
 
     private var scrollingContent: some View {
-        Text(text)
+        Text(renderedScript)
             .font(.system(size: fontSize, weight: .regular, design: .monospaced))
             .foregroundStyle(.white)
+            .lineSpacing(max(4, fontSize * 0.22))
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
     }

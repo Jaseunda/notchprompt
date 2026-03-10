@@ -29,6 +29,10 @@ struct ScriptEditorView: View {
 
                 Spacer()
 
+                Text("Markdown supported")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+
                 Text("Estimated read time: \(model.formattedEstimatedReadDuration())")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
@@ -70,4 +74,3 @@ struct ScriptEditorView: View {
         }
     }
 }
-
